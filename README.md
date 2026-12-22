@@ -1,2 +1,3 @@
 # doli
-Simple to-do list that works with flags and stores the information in a file
+Simple to-DO LIst made with classes
+- Flexible: with the given classes, you can write your own pograms
