@@ -85,10 +85,12 @@ int main() {
                 if (list.doesElementExistInList(elem_)[0]) {
 
                     cout << "New name: ";
-                    cin >> new_name;
+                    getline(cin, new_name);
 
-                    Element& element_renamed = list.getElements()[list.doesElementExistInList(elem_)[1]];
+                    Element element_renamed = list.getElements()[list.doesElementExistInList(elem_)[1]];
                     element_renamed.changeTaskName(new_name);
+                } else {
+                    cout << enf << endl;
                 }
                 break;
             }
@@ -107,6 +109,8 @@ int main() {
                     } else {
                         list.check(list.getElements()[list.doesElementExistInList(elem_)[1]], false);
                     }
+                } else {
+                    cout << enf << endl;
                 }
                 break;
             }
