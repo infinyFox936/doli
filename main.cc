@@ -29,6 +29,7 @@ int main() {
         cout << "Usage:" << endl;
         cout << "   n -> new element (task)" << endl;
         cout << "   r -> remove element (task)" << endl;
+        cout << "   t -> rename element (task)" << endl;
         cout << "   c -> check element (task)" << endl;
         cout << "   u -> uncheck element (task)" << endl;
         cout << "   C -> clear completed elements (tasks)" << endl;
@@ -74,6 +75,26 @@ int main() {
                 break;
             }
 
+            case 't': {
+                unsigned int id_;
+                string new_name;
+                Element elem_; // we make a new alament and assign its id with id_
+                cout << "id: ";
+                cin >> id_;
+                elem_.id = id_;
+                if (list.doesElementExistInList(elem_)[0]) {
+
+                    cout << "New name: ";
+                    getline(cin, new_name);
+
+                    Element& element_renamed = list.getElements()[list.doesElementExistInList(elem_)[1]];
+                    element_renamed.changeTaskName(new_name);
+                } else {
+                    cout << enf << endl;
+                }
+                break;
+            }
+
             case 'c':
             case 'u': {
                 unsigned int id_;
@@ -88,6 +109,8 @@ int main() {
                     } else {
                         list.check(list.getElements()[list.doesElementExistInList(elem_)[1]], false);
                     }
+                } else {
+                    cout << enf << endl;
                 }
                 break;
             }
