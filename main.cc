@@ -85,7 +85,7 @@ int main() {
                 if (list.doesElementExistInList(elem_)[0]) {
 
                     cout << "New name: ";
-                    getline(cin, new_name);
+                    getline(cin >> std::ws, new_name);
 
                     Element& element_renamed = list.getElements()[list.doesElementExistInList(elem_)[1]];
                     element_renamed.changeTaskName(new_name);
