@@ -1,5 +1,6 @@
 #include "Element.h"
 #include "ToDoList.h"
+#include "ToDoSave.h"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -37,9 +38,9 @@ int main() {
         cout << "   q -> quit" << endl;
         cout << "   R -> rename element (task) COMING SOON" << endl;
         cout << " <-------->" << endl;
-        cout << "   S -> save COMING SOON" << endl;
-        cout << "   L -> load CS" << endl;
-        cout << "   N -> new list CS" << endl;
+        cout << "   S -> save to file" << endl;
+        cout << "   L -> load from file ----> coming in a future release" << endl;
+        cout << "   N -> new list ----------> coming in a future release" << endl;
         //cout << "" << endl;
         //cout << "" << endl;
         //cout << "" << endl;
@@ -131,11 +132,25 @@ int main() {
                 cout << "-------------------" << endl;
                 break;
 
+            // --- file operations ---
 
+            case 'S': {
+                string filename_;
+                cout << "Filename (no spaces / newlines / tabs): ";
+                cin >> filename_;
+
+                ToDoSave save_;
+                save_.filename = filename_;
+                save_.list = &list;
+
+                save_.save();
+                break;
+            }
 
 
             default:
                 cout << "invalid option" << endl;
         }
     }
+    return 0;
 }
